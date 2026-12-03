@@ -24,6 +24,30 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.eventhub_authorization_rule_lookup : (
+        can(regex("^[a-zA-Z0-9]([-._a-zA-Z0-9]{0,58}[a-zA-Z0-9])?$", v.name))
+      )
+    ])
+    error_message = "The authorization rule name can contain only letters, numbers, periods, hyphens and underscores. The name must start and end with a letter or number and be up to 60 characters long."
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.eventhub_authorization_rule_lookup : (
+        can(regex("^[a-zA-Z][-a-zA-Z0-9]{4,48}[a-zA-Z0-9]$", v.namespace_name))
+      )
+    ])
+    error_message = "The namespace name can contain only letters, numbers and hyphens. The namespace must start with a letter, and it must end with a letter or number and be between 6 and 50 characters long."
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.eventhub_authorization_rule_lookup : (
+        can(regex("^[a-zA-Z0-9]([-._a-zA-Z0-9]{0,254}[a-zA-Z0-9])?$", v.eventhub_name))
+      )
+    ])
+    error_message = "The event hub name can contain only letters, numbers, periods (.), hyphens (-),and underscores (_), up to 256 characters, and it must begin and end with a letter or number."
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.eventhub_authorization_rule_lookup : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -45,6 +69,13 @@ EOT
     ])
     error_message = "[from resourcegroups.ValidateName: invalid when len(value) == 0]"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.eventhub_authorization_rule_lookup : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
 }
 
