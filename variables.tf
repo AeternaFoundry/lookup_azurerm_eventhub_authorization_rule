@@ -10,6 +10,8 @@ Optional:
     - listen
     - manage
     - send
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -20,6 +22,9 @@ EOT
     listen              = optional(bool)
     manage              = optional(bool)
     send                = optional(bool)
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

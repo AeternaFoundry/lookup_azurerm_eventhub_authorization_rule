@@ -8,5 +8,12 @@ data "azurerm_eventhub_authorization_rule" "eventhub_authorization_rule_lookup" 
   listen              = each.value.listen
   manage              = each.value.manage
   send                = each.value.send
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
